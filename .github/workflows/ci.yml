@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest tests/ -q
+      - name: Unattended run over the validation set (offline, no secrets needed)
+        run: python -m evaluation.harness --input data/raw/validation_tickets.json --output evaluation/results/ --offline --run-id CI
+      - name: Secret scan (fail if anything key-like is committed)
+        run: |
+          ! git grep -nE "(sk-or-v1-|sk-[A-Za-z0-9]{20,}|gsk_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})" -- . ':!tests/'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metrics-${{ matrix.python-version }}
+          path: evaluation/results/CI/

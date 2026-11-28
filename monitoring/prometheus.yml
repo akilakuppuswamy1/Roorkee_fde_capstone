@@ -1,0 +1,8 @@
+# Scrape the API's /metrics endpoint. Start the API first: python -m src.api
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: cloudserve-support
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["host.docker.internal:8000"]

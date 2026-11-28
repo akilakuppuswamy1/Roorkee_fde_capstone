@@ -1,0 +1,11 @@
+groups:
+  - name: cloudserve-support
+    rules:
+      - alert: GuardrailBlocksSpike
+        expr: increase(cloudserve_blocked_total[15m]) > 5
+        labels: {severity: page}
+        annotations: {summary: "More than 5 replies blocked in 15 minutes - check incident procedure (docs/governance.md)"}
+      - alert: KillSwitchOn
+        expr: cloudserve_kill_switch == 1
+        labels: {severity: info}
+        annotations: {summary: "Automatic replies are switched off"}
