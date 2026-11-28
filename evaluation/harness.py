@@ -87,7 +87,12 @@ def main(argv=None) -> int:
     started = datetime.now(timezone.utc)
     run_id = args.run_id or started.strftime("RUN-%Y%m%dT%H%M%SZ")
     out = Path(args.output) / run_id
-    out.mkdir(parents=True, exist_ok=True)
+    suffix = 1
+    while out.exists():  # never mix two runs in one folder
+        suffix += 1
+        out = Path(args.output) / f"{run_id}-{suffix}"
+    run_id = out.name
+    out.mkdir(parents=True)
     pipe = SupportPipeline(out, documentation_path=args.documentation, run_id=run_id)
 
     t0 = time.perf_counter()

@@ -35,6 +35,8 @@ deterministic extractive mode and keeps going.
 
 ## 2. Run the full evaluation, unattended (the gate)
 
+Run all commands from the repository root (the folder containing this README).
+
 ```bash
 python -m evaluation.harness --input data/raw/validation_tickets.json --output evaluation/results/
 ```

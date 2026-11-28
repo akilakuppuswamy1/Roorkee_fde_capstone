@@ -19,7 +19,7 @@ jobs:
         run: python -m evaluation.harness --input data/raw/validation_tickets.json --output evaluation/results/ --offline --run-id CI
       - name: Secret scan (fail if anything key-like is committed)
         run: |
-          ! git grep -nE "(sk-or-v1-|sk-[A-Za-z0-9]{20,}|gsk_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})" -- . ':!tests/'
+          ! git grep -nE "(sk-or-v1-|sk-[A-Za-z0-9]{20,}|gsk_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})" -- . ':!tests/' ':!.github/'
       - uses: actions/upload-artifact@v4
         with:
           name: metrics-${{ matrix.python-version }}
