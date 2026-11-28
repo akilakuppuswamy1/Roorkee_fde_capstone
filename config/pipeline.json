@@ -1,0 +1,8 @@
+{
+  "documentation_path": "data/raw/documentation.json",
+  "training_path": "data/raw/development_tickets.json",
+  "retrieval_min_score": 10.0,
+  "retrieval_max_passages": 2,
+  "retrieval_threshold_note": "Calibrated on development tickets only (scripts/calibrate.py): lowest BM25 score keeping recall of the correct article >= 0.83 among answerable tickets.",
+  "intent_doc_min_share": 0.1
+}
