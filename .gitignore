@@ -17,3 +17,4 @@ outputs/
 evaluation/results/
 .DS_Store
 Thumbs.db
+.pytest_tmp/
