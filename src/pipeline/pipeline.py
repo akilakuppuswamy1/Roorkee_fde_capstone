@@ -128,7 +128,8 @@ class SupportPipeline:
             base["escalation_package"] = {
                 "summary": f"{cls.intent.replace('_', ' ')} ticket via {t.channel}, urgency {cls.urgency}. {decision.reason}.",
                 "suggested_queue": "security" if cls.intent == "security_incident" else ("tier2" if cls.urgency == "high" else "tier1"),
-                "draft_reply_for_agent": reply if (draft and draft.status == "answer" and not blocked) else None,
+                "draft_reply_for_agent": (("[AI-generated draft - review before sending]\n" + reply)
+                                          if (draft and draft.status == "answer" and not blocked) else None),
                 "retrieved_sources": retrieval.top_candidates[:3],
             }
         return base

@@ -28,7 +28,7 @@
 | R7 | Best article is not one used for that intent in development data | Catches retrieval matching the wrong topic |
 | R8 | Generator abstained | Documentation does not answer it |
 | R9 | Output guardrail blocked the draft | Unsafe or unsupported reply |
-| R10 | Otherwise: answer automatically | |
+| R10 | Otherwise: answer automatically (or, with `HUMAN_APPROVAL_REQUIRED=true`, hold the draft for agent approval: `R10_AGENT_APPROVAL`) | PRD v2 revision of FR-10 |
 
 Urgency does **not** gate auto-answering: in development data high-urgency tickets are auto-answerable as often as others (76 of 146). Urgency instead sets the escalation queue (`tier2` for high).
 

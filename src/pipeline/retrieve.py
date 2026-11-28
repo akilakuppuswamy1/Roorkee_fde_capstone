@@ -34,6 +34,7 @@ class DocumentRetriever:
         self.retriever = Retriever(self.documents, threshold=threshold, max_evidence=max_passages)
         self.threshold = threshold
         self.doc_ids = {d["doc_id"] for d in self.documents}
+        self.review_age = {d["doc_id"]: d.get("last_reviewed_days_ago") for d in self.documents}
 
     def resolve(self, evidence_id: str):
         return self.retriever.get_evidence(evidence_id)
@@ -44,7 +45,8 @@ class DocumentRetriever:
         except Exception as exc:
             return RetrievalOutcome("error", reason=f"retrieval error: {type(exc).__name__}")
         top = [{"doc_id": c.source_document_id, "evidence_id": c.evidence_id,
-                "score": round(c.score, 3), "rank": c.rank} for c in res.candidates[:5]]
+                "score": round(c.score, 3), "rank": c.rank,
+                "last_reviewed_days_ago": self.review_age.get(c.source_document_id)} for c in res.candidates[:5]]
         if res.evidence:
             return RetrievalOutcome("evidence_found", list(res.evidence), top, "")
         best = f" (best score {top[0]['score']} < threshold {self.threshold})" if top else ""

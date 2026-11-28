@@ -227,3 +227,17 @@ def test_kill_switch_escalates_everything(tmp_path, monkeypatch):
     p = SupportPipeline(tmp_path)
     r = p.process(TICKETS[0])
     assert r["route"] == "escalate" and r["rule"] == "R0_KILL_SWITCH"
+
+
+def test_fr10_human_approval_mode_holds_drafts_for_agents(tmp_path, monkeypatch):
+    monkeypatch.setenv("HUMAN_APPROVAL_REQUIRED", "true")
+    p = SupportPipeline(tmp_path)
+    r = p.process(TICKETS[0])
+    assert r["route"] == "escalate" and r["rule"] == "R10_AGENT_APPROVAL"
+    assert r["escalation_package"]["draft_reply_for_agent"].startswith("[AI-generated draft")
+
+
+def test_fr11_knowledge_gap_report(tmp_path):
+    rc = harness_main(["--input", str(FIXTURE), "--output", str(tmp_path), "--run-id", "G", "--offline"])
+    m = json.loads((tmp_path / "G" / "metrics.json").read_text())
+    assert rc == 0 and "knowledge_gaps" in m and "by_intent" in m["knowledge_gaps"]

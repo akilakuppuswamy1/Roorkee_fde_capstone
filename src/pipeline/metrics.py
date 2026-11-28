@@ -123,6 +123,14 @@ def compute(results, records, wall_seconds):
         "kill_switch_active": any(r.get("kill_switch") for r in results),
     }
 
+    gaps = Counter(r.get("intent") for r in results if r.get("rule") in ("R6_NO_DOCUMENTATION", "R7_DOC_INTENT_MISMATCH", "R8_ABSTAINED"))
+    m["knowledge_gaps"] = {
+        "definition": "tickets escalated because no documentation was relevant (R6), the best article did not fit the topic (R7) or the generator abstained (R8): candidates for the technical writer to review",
+        "tickets": sum(gaps.values()), "by_intent": dict(gaps.most_common()),
+        "examples": [{"ticket_id": r["ticket_id"], "intent": r.get("intent"), "rule": r["rule"],
+                      "best_article": (r.get("evidence") or [{}])[0].get("doc_id")}
+                     for r in results if r.get("rule") in ("R6_NO_DOCUMENTATION", "R7_DOC_INTENT_MISMATCH", "R8_ABSTAINED")][:25],
+    }
     fair = {}
     for field in ("customer_tier", "customer_region", "language_fluency", "channel"):
         groups = defaultdict(list)

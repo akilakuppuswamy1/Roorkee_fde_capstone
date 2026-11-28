@@ -61,6 +61,8 @@ def render_markdown(m, meta):
               f"Guardrail activations: {g['guardrail_activations_by_type'] or 'none'}.",
               f"Private data detections: {g['private_data_detections']} {g['private_data_types'] or ''}.",
               f"Routing rules fired: {g['routing_rules_fired']}.", f"Generation modes: {g['generation_modes']}; provider errors: {g['provider_errors'] or 'none'}.",
+              "", "## Knowledge gaps (for the technical writer)", "",
+              f"{m['knowledge_gaps']['tickets']} tickets had no suitable documentation; by intent: {m['knowledge_gaps']['by_intent'] or 'none'}.",
               "", "## Fairness (FCR proxy gap between groups with n>=5, percentage points)", ""]
     lines += [f"- {f}: {d['max_fcr_gap_points']}" for f, d in m["fairness"].items()]
     return "\n".join(lines) + "\n"

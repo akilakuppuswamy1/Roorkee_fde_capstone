@@ -88,6 +88,11 @@ breaker, kill switch, guardrail blocks, log reconciliation, full 80-ticket run).
 Set `AUTO_RESPOND_ENABLED=false`, or create an empty file named `KILL_SWITCH` in the
 repository root. Every ticket then escalates with rule `R0_KILL_SWITCH`.
 
+### Human-approval mode (PRD FR-10)
+
+Set `HUMAN_APPROVAL_REQUIRED=true` to keep every reply that passes the guardrails as an
+agent-facing draft (labelled *AI-generated draft*) instead of sending it (rule `R10_AGENT_APPROVAL`).
+
 ## 6. Monitoring and CI
 
 * `monitoring/prometheus.yml` scrapes the API's `/metrics`; `monitoring/alerts.yml` alerts on guardrail-block spikes and on the kill switch.

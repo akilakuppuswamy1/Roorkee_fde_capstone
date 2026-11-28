@@ -69,4 +69,8 @@ def post_generation_route(draft, output_guard) -> RouteDecision:
     if output_guard.blocked:
         why = "; ".join(f"{c.name}: {c.detail}" for c in output_guard.checks if not c.passed)
         return RouteDecision("escalate", "R9_OUTPUT_BLOCKED", "the drafted reply was blocked by a guardrail (" + why + ")")
+    import os
+    if os.environ.get("HUMAN_APPROVAL_REQUIRED", "false").lower() == "true":
+        return RouteDecision("escalate", "R10_AGENT_APPROVAL",
+                             "a cited draft passed every guardrail and is waiting for an agent to approve, edit or reject it (human-approval mode)")
     return RouteDecision("auto_respond", "R10_AUTO_ANSWER", "confident classification, relevant documentation found, and the cited reply passed every guardrail")
