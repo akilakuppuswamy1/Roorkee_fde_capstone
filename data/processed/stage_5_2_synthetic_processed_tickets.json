@@ -1,0 +1,164 @@
+{
+  "processed": [
+    {
+      "normalized": {
+        "ticket_id": "SYNTH-001",
+        "subject": "VPN connection failure",
+        "description": "Traceback at /api/v2/session. https://example.invalid/status",
+        "customer": null,
+        "channel": "email",
+        "intent": null,
+        "urgency": null,
+        "customer_tier": "standard",
+        "region": null,
+        "language_fluency": null,
+        "resolution": null,
+        "historical_outcome": null
+      },
+      "unknown_fields": {
+        "custom_metadata": "synthetic"
+      },
+      "normalization_issues": [
+        {
+          "code": "unknown_fields_preserved",
+          "fields": [
+            "custom_metadata"
+          ]
+        }
+      ],
+      "features": {
+        "normalized_ticket_text": "VPN connection failure\nTraceback at /api/v2/session. https://example.invalid/status",
+        "subject": "VPN connection failure",
+        "description": "Traceback at /api/v2/session. https://example.invalid/status",
+        "text_length": 83,
+        "word_count": 7,
+        "has_url": true,
+        "has_error_indicator": true,
+        "has_technical_identifier": true,
+        "channel_normalized": "email",
+        "customer_tier_normalized": "standard"
+      },
+      "original_record": {
+        "ticket_id": "SYNTH-001",
+        "subject": "VPN connection failure",
+        "description": "Traceback at /api/v2/session. https://example.invalid/status",
+        "channel": "email",
+        "customer_tier": "standard",
+        "custom_metadata": "synthetic"
+      },
+      "_traceability": {
+        "original_preserved": true
+      }
+    },
+    {
+      "normalized": {
+        "ticket_id": "SYNTH-002",
+        "subject": "Password reset",
+        "description": "Version 3.14.5 reset URL did not open.",
+        "customer": null,
+        "channel": "chat",
+        "intent": null,
+        "urgency": null,
+        "customer_tier": null,
+        "region": null,
+        "language_fluency": null,
+        "resolution": null,
+        "historical_outcome": null
+      },
+      "unknown_fields": {},
+      "normalization_issues": [],
+      "features": {
+        "normalized_ticket_text": "Password reset\nVersion 3.14.5 reset URL did not open.",
+        "subject": "Password reset",
+        "description": "Version 3.14.5 reset URL did not open.",
+        "text_length": 53,
+        "word_count": 9,
+        "has_url": false,
+        "has_error_indicator": false,
+        "has_technical_identifier": true,
+        "channel_normalized": "chat",
+        "customer_tier_normalized": null
+      },
+      "original_record": {
+        "ticket_id": "SYNTH-002",
+        "subject": "Password reset",
+        "description": "Version 3.14.5 reset URL did not open.",
+        "channel": "chat"
+      },
+      "_traceability": {
+        "original_preserved": true
+      }
+    },
+    {
+      "normalized": {
+        "ticket_id": "SYNTH-001",
+        "subject": "VPN connection failure",
+        "description": "Traceback at /api/v2/session. https://example.invalid/status",
+        "customer": null,
+        "channel": "email",
+        "intent": null,
+        "urgency": null,
+        "customer_tier": null,
+        "region": null,
+        "language_fluency": null,
+        "resolution": null,
+        "historical_outcome": null
+      },
+      "unknown_fields": {},
+      "normalization_issues": [],
+      "features": {
+        "normalized_ticket_text": "VPN connection failure\nTraceback at /api/v2/session. https://example.invalid/status",
+        "subject": "VPN connection failure",
+        "description": "Traceback at /api/v2/session. https://example.invalid/status",
+        "text_length": 83,
+        "word_count": 7,
+        "has_url": true,
+        "has_error_indicator": true,
+        "has_technical_identifier": true,
+        "channel_normalized": "email",
+        "customer_tier_normalized": null
+      },
+      "original_record": {
+        "ticket_id": "SYNTH-001",
+        "subject": "VPN connection failure",
+        "description": "Traceback at /api/v2/session. https://example.invalid/status",
+        "channel": "email"
+      },
+      "_traceability": {
+        "original_preserved": true
+      }
+    }
+  ],
+  "errors": [],
+  "statistics": {
+    "input_count": 3,
+    "processed_count": 3,
+    "failed_count": 0
+  },
+  "quality": {
+    "record_count": 3,
+    "findings": [
+      {
+        "severity": "ERROR",
+        "code": "duplicate_identifier",
+        "message": "Ticket identifier duplicates an earlier record.",
+        "record_index": 2,
+        "record_id": "SYNTH-001"
+      },
+      {
+        "severity": "WARNING",
+        "code": "duplicate_content",
+        "message": "Ticket text duplicates an earlier record.",
+        "record_index": 2,
+        "record_id": "SYNTH-001"
+      }
+    ],
+    "severity_counts": {
+      "ERROR": 1,
+      "WARNING": 1,
+      "INFO": 0
+    }
+  },
+  "source_status": "SYNTHETIC_DEMONSTRATION_ONLY",
+  "synthetic_fixtures": true
+}

@@ -1,0 +1,86 @@
+{
+  "data_not_used": [
+    "validation_tickets.json",
+    "ground_truth_responses.json"
+  ],
+  "data_used": [
+    "development_tickets.json",
+    "documentation.json"
+  ],
+  "generated_at_utc": "2026-11-21T13:54:54+00:00",
+  "record_type": "retrieval_threshold_calibration",
+  "result": {
+    "abstained_answerable_count": 331,
+    "abstention_rate_answerable": 0.927170868347339,
+    "blocked_reason": null,
+    "false_support_count": 7,
+    "false_support_rate": 0.04895104895104895,
+    "false_support_upper95": 0.0976,
+    "hit_count": 25,
+    "hit_rate": 0.0700280112044818,
+    "hit_rate_by_channel": {
+      "chat": {
+        "hit_rate": 0.0168,
+        "hits": 2,
+        "n": 119
+      },
+      "docs_comment": {
+        "hit_rate": 0.0625,
+        "hits": 3,
+        "n": 48
+      },
+      "email": {
+        "hit_rate": 0.0915,
+        "hits": 14,
+        "n": 153
+      },
+      "forum": {
+        "hit_rate": 0.1622,
+        "hits": 6,
+        "n": 37
+      }
+    },
+    "hit_rate_by_fluency": {
+      "fluent": {
+        "hit_rate": 0.0778,
+        "hits": 21,
+        "n": 270
+      },
+      "non_fluent": {
+        "hit_rate": 0.046,
+        "hits": 4,
+        "n": 87
+      }
+    },
+    "hit_rate_meets_70pct_target": false,
+    "ineligible_reasons": {},
+    "inputs": {
+      "development_tickets_file": "development_tickets.json",
+      "development_tickets_sha256": "5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78",
+      "documentation_file": "documentation.json",
+      "documentation_sha256": "6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038"
+    },
+    "n_eligible": 500,
+    "n_eligible_answerable": 357,
+    "n_eligible_unanswerable": 143,
+    "n_tickets_total": 500,
+    "status": "CALIBRATED",
+    "target_false_support_rate": 0.05,
+    "threshold": 28.58,
+    "unanswerable_top1_score_summary": {
+      "max": 35.1112,
+      "median": 15.6481,
+      "min": 2.5737
+    }
+  },
+  "retriever_code": {
+    "combined_sha256": "d9a61fd976ddb448e8c42712547c33ae8965c83738c51fca2b029b47ef883edf",
+    "files": {
+      "bm25.py": "38ed94c4f5d7e34817ad59d42dc004c8bd659e064354dd2895d6ac7a9d01b872",
+      "calibration.py": "fc3560780f95e213bf50980073798bc07f62240cba756ab16be919bfd7378374",
+      "contracts.py": "9f34646ebe7f7e41b65e36549c6c3008c8fa296dd377d75ba0f149bf6b7b48b5",
+      "corpus.py": "55e6238dff967549e295c33924d3d77fb40de26cd7a86a3ab36e78a7e2c9edf5",
+      "retriever.py": "b25418b7d55f7980d16b2b54ab7ca4ca54bb4a2bfc8c5980222ce8c729a39d73"
+    }
+  }
+}
